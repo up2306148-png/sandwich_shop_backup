@@ -27,7 +27,7 @@ class OrderScreen extends StatefulWidget {
 
 class _OrderScreenState extends State<OrderScreen> {
   int _quantity = 0;
-  String _sandwichType = 'Footlong'; // will be used in later commits
+  String _sandwichType = 'Footlong';
   String _note = '';
   final TextEditingController _noteController = TextEditingController();
 
@@ -54,41 +54,41 @@ class _OrderScreenState extends State<OrderScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+
             OrderItemDisplay(_quantity, _sandwichType),
             const SizedBox(height: 20),
 
             SegmentedButton<String>(
-  segments: const <ButtonSegment<String>>[
-    ButtonSegment(
-      value: 'Footlong',
-      label: Text('Footlong'),
-      icon: Icon(Icons.straighten),
-    ),
-    ButtonSegment(
-      value: 'Six-inch',
-      label: Text('Six-inch'),
-      icon: Icon(Icons.cut),
-    ),
-  ],
-  selected: <String>{_sandwichType},
-  onSelectionChanged: (Set<String> newSelection) {
-    setState(() {
-      _sandwichType = newSelection.first;
-    });
-  },
-),
-            const SizedBox(height: 20), 
+              segments: const <ButtonSegment<String>>[
+                ButtonSegment(
+                  value: 'Footlong',
+                  label: Text('Footlong'),
+                  icon: Icon(Icons.straighten),
+                ),
+                ButtonSegment(
+                  value: 'Six-inch',
+                  label: Text('Six-inch'),
+                  icon: Icon(Icons.cut),
+                ),
+              ],
+              selected: <String>{_sandwichType},
+              onSelectionChanged: (Set<String> newSelection) {
+                setState(() {
+                  _sandwichType = newSelection.first;
+                });
+              },
+            ),
+            const SizedBox(height: 20),
 
             TextField(
-  controller: _noteController,
-  decoration: const InputDecoration(
-    border: OutlineInputBorder(),
-    labelText: 'Add a note (e.g., "no onions")',
-  ),
-  onChanged: (value) => setState(() => _note = value),
-),
-const SizedBox(height: 20),
-
+              controller: _noteController,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Add a note (e.g., "no onions")',
+              ),
+              onChanged: (value) => setState(() => _note = value),
+            ),
+            const SizedBox(height: 20),
 
             Row(
               children: [
@@ -106,6 +106,13 @@ const SizedBox(height: 20),
                 ),
               ],
             ),
+            const SizedBox(height: 20),
+
+            if (_note.isNotEmpty)
+              Text(
+                'Note: $_note',
+                style: const TextStyle(fontStyle: FontStyle.italic),
+              ),
           ],
         ),
       ),
