@@ -17,7 +17,12 @@ class App extends StatelessWidget {
 }
 
 class OrderScreen extends StatefulWidget {
-  const OrderScreen({super.key});
+  final int maxQuantity;
+  final bool canAdd = _quantity < widget.maxQuantity;
+  final bool canRemove = _quantity > 0;
+
+
+  const OrderScreen({super.key, this.maxQuantity = 5});
 
   @override
   State<OrderScreen> createState() => _OrderScreenState();
@@ -27,7 +32,9 @@ class _OrderScreenState extends State<OrderScreen> {
   int _quantity = 0;
 
   void _increaseQuantity() {
-    setState(() => _quantity++);
+    if (_quantity < widget.maxQuantity) {
+      setState(() => _quantity++);
+    }
   }
 
   void _decreaseQuantity() {
