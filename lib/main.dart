@@ -49,15 +49,30 @@ class _OrderScreenState extends State<OrderScreen> {
       appBar: AppBar(title: const Text('Sandwich Counter')),
       body: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Quantity: $_quantity'),
-          ],
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    OrderItemDisplay(_quantity),
+    const SizedBox(height: 20),
+
+    Row(
+      children: [
+        StyledButton(
+          label: 'Add',
+          icon: Icons.add,
+          color: Colors.green,
+          onPressed: canAdd ? _increaseQuantity : null,
         ),
-      ),
-    );
-  }
-}
+        StyledButton(
+          label: 'Remove',
+          icon: Icons.remove,
+          color: Colors.red,
+          onPressed: canRemove ? _decreaseQuantity : null,
+        ),
+      ],
+    ),
+  ],
+),
+
 
 class StyledButton extends StatelessWidget {
   final String label;
@@ -85,6 +100,20 @@ class StyledButton extends StatelessWidget {
         icon: Icon(icon),
         label: Text(label),
       ),
+    );
+  }
+}
+
+class OrderItemDisplay extends StatelessWidget {
+  final int quantity;
+
+  const OrderItemDisplay(this.quantity, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      'Quantity: $quantity',
+      style: const TextStyle(fontSize: 18),
     );
   }
 }
