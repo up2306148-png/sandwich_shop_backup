@@ -79,6 +79,17 @@ class _OrderScreenState extends State<OrderScreen> {
 ),
             const SizedBox(height: 20), 
 
+            TextField(
+  controller: _noteController,
+  decoration: const InputDecoration(
+    border: OutlineInputBorder(),
+    labelText: 'Add a note (e.g., "no onions")',
+  ),
+  onChanged: (value) => setState(() => _note = value),
+),
+const SizedBox(height: 20),
+
+
             Row(
               children: [
                 StyledButton(
