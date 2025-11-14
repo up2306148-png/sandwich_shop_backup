@@ -57,7 +57,27 @@ class _OrderScreenState extends State<OrderScreen> {
             OrderItemDisplay(_quantity, _sandwichType),
             const SizedBox(height: 20),
 
-            // sandwich selector will be added in Commit 6
+            SegmentedButton<String>(
+  segments: const <ButtonSegment<String>>[
+    ButtonSegment(
+      value: 'Footlong',
+      label: Text('Footlong'),
+      icon: Icon(Icons.straighten),
+    ),
+    ButtonSegment(
+      value: 'Six-inch',
+      label: Text('Six-inch'),
+      icon: Icon(Icons.cut),
+    ),
+  ],
+  selected: <String>{_sandwichType},
+  onSelectionChanged: (Set<String> newSelection) {
+    setState(() {
+      _sandwichType = newSelection.first;
+    });
+  },
+),
+            const SizedBox(height: 20), 
 
             Row(
               children: [
