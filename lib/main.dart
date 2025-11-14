@@ -18,9 +18,6 @@ class App extends StatelessWidget {
 
 class OrderScreen extends StatefulWidget {
   final int maxQuantity;
-  final bool canAdd = _quantity < widget.maxQuantity;
-  final bool canRemove = _quantity > 0;
-
 
   const OrderScreen({super.key, this.maxQuantity = 5});
 
@@ -30,10 +27,9 @@ class OrderScreen extends StatefulWidget {
 
 class _OrderScreenState extends State<OrderScreen> {
   int _quantity = 0;
-  final String _sandwichType = 'Footlong';
+  String _sandwichType = 'Footlong'; // will be used in later commits
   String _note = '';
   final TextEditingController _noteController = TextEditingController();
-
 
   void _increaseQuantity() {
     if (_quantity < widget.maxQuantity) {
@@ -49,56 +45,42 @@ class _OrderScreenState extends State<OrderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool canAdd = _quantity < widget.maxQuantity;
+    final bool canRemove = _quantity > 0;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Sandwich Counter')),
       body: Center(
         child: Column(
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    OrderItemDisplay(_quantity, _sandwichType),
-    const SizedBox(height: 20),
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            OrderItemDisplay(_quantity, _sandwichType),
+            const SizedBox(height: 20),
 
-SegmentedButton<String>(
-  segments: const <ButtonSegment<String>>[
-    ButtonSegment(
-      value: 'Footlong',
-      label: Text('Footlong'),
-      icon: Icon(Icons.straighten),
-    ),
-    ButtonSegment(
-      value: 'Six-inch',
-      label: Text('Six-inch'),
-      icon: Icon(Icons.cut),
-    ),
-  ],
-  selected: <String>{_sandwichType},
-  onSelectionChanged: (Set<String> newSelection) {
-    setState(() {
-      _sandwichType = newSelection.first;
-    });
-  },
-),
+            // sandwich selector will be added in Commit 6
 
-
-    Row(
-      children: [
-        StyledButton(
-          label: 'Add',
-          icon: Icons.add,
-          color: Colors.green,
-          onPressed: canAdd ? _increaseQuantity : null,
+            Row(
+              children: [
+                StyledButton(
+                  label: 'Add',
+                  icon: Icons.add,
+                  color: Colors.green,
+                  onPressed: canAdd ? _increaseQuantity : null,
+                ),
+                StyledButton(
+                  label: 'Remove',
+                  icon: Icons.remove,
+                  color: Colors.red,
+                  onPressed: canRemove ? _decreaseQuantity : null,
+                ),
+              ],
+            ),
+          ],
         ),
-        StyledButton(
-          label: 'Remove',
-          icon: Icons.remove,
-          color: Colors.red,
-          onPressed: canRemove ? _decreaseQuantity : null,
-        ),
-      ],
-    ),
-  ],
-),
-
+      ),
+    );
+  }
+}
 
 class StyledButton extends StatelessWidget {
   final String label;
@@ -132,14 +114,16 @@ class StyledButton extends StatelessWidget {
 
 class OrderItemDisplay extends StatelessWidget {
   final int quantity;
+  final String itemType;
 
-  const OrderItemDisplay(this.quantity, {super.key});
+  const OrderItemDisplay(this.quantity, this.itemType, {super.key});
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      'Quantity: $quantity',
+      '$quantity $itemType sandwich(es): ${'🥪' * quantity}',
       style: const TextStyle(fontSize: 18),
+      textAlign: TextAlign.center,
     );
   }
 }
