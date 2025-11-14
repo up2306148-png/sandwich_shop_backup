@@ -51,69 +51,74 @@ class _OrderScreenState extends State<OrderScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Sandwich Counter')),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
+        child: Padding(
+          padding: const EdgeInsets.all(16.0), // ✅ ADDED PADDING
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
 
-            OrderItemDisplay(_quantity, _sandwichType),
-            const SizedBox(height: 20),
+              OrderItemDisplay(_quantity, _sandwichType),
+              const SizedBox(height: 20),
 
-            SegmentedButton<String>(
-              segments: const <ButtonSegment<String>>[
-                ButtonSegment(
-                  value: 'Footlong',
-                  label: Text('Footlong'),
-                  icon: Icon(Icons.straighten),
-                ),
-                ButtonSegment(
-                  value: 'Six-inch',
-                  label: Text('Six-inch'),
-                  icon: Icon(Icons.cut),
-                ),
-              ],
-              selected: <String>{_sandwichType},
-              onSelectionChanged: (Set<String> newSelection) {
-                setState(() {
-                  _sandwichType = newSelection.first;
-                });
-              },
-            ),
-            const SizedBox(height: 20),
-
-            TextField(
-              controller: _noteController,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Add a note (e.g., "no onions")',
+              SegmentedButton<String>(
+                segments: const <ButtonSegment<String>>[
+                  ButtonSegment(
+                    value: 'Footlong',
+                    label: Text('Footlong'),
+                    icon: Icon(Icons.straighten),
+                  ),
+                  ButtonSegment(
+                    value: 'Six-inch',
+                    label: Text('Six-inch'),
+                    icon: Icon(Icons.cut),
+                  ),
+                ],
+                selected: <String>{_sandwichType},
+                onSelectionChanged: (Set<String> newSelection) {
+                  setState(() {
+                    _sandwichType = newSelection.first;
+                  });
+                },
               ),
-              onChanged: (value) => setState(() => _note = value),
-            ),
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-            Row(
-              children: [
-                StyledButton(
-                  label: 'Add',
-                  icon: Icons.add,
-                  color: Colors.green,
-                  onPressed: canAdd ? _increaseQuantity : null,
+              TextField(
+                controller: _noteController,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: 'Add a note (e.g., "no onions")',
                 ),
-                StyledButton(
-                  label: 'Remove',
-                  icon: Icons.remove,
-                  color: Colors.red,
-                  onPressed: canRemove ? _decreaseQuantity : null,
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-
-            if (_note.isNotEmpty)
-              Text(
-                'Note: $_note',
-                style: const TextStyle(fontStyle: FontStyle.italic),
+                onChanged: (value) => setState(() => _note = value),
               ),
-          ],
+              const SizedBox(height: 20),
+
+              Row(
+                children: [
+                  StyledButton(
+                    label: 'Add',
+                    icon: Icons.add,
+                    color: Colors.green,
+                    onPressed: canAdd ? _increaseQuantity : null,
+                  ),
+                  const SizedBox(width: 10), // ✅ ADDED SPACING BETWEEN BUTTONS
+                  StyledButton(
+                    label: 'Remove',
+                    icon: Icons.remove,
+                    color: Colors.red,
+                    onPressed: canRemove ? _decreaseQuantity : null,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 20),
+
+              if (_note.isNotEmpty)
+                Text(
+                  'Note: $_note',
+                  style: const TextStyle(fontStyle: FontStyle.italic),
+                ),
+            ],
+          ),
         ),
       ),
     );
