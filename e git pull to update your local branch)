@@ -1,0 +1,39 @@
+[33mcommit c357e30a2a31f81ae81a59ba82ba7261419f5c46[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author:     AlperO06 <alperozdemir689@gmail.com>
+AuthorDate: Fri Dec 12 09:11:15 2025 +0000
+Commit:     AlperO06 <alperozdemir689@gmail.com>
+CommitDate: Fri Dec 12 09:11:15 2025 +0000
+
+    Changed all the const
+
+[33mcommit 9b33085f49caf4c0b812756273d92b7294df45d4[m
+Author:     AlperO06 <alperozdemir689@gmail.com>
+AuthorDate: Wed Dec 10 17:17:04 2025 +0000
+Commit:     AlperO06 <alperozdemir689@gmail.com>
+CommitDate: Wed Dec 10 17:17:04 2025 +0000
+
+    Refactor screens to use AppBarWithLogo and update styles for consistency
+
+[33mcommit 6471a31b091e28717e0bafce2ee012489714e6ff[m
+Author:     AlperO06 <alperozdemir689@gmail.com>
+AuthorDate: Wed Dec 10 16:53:19 2025 +0000
+Commit:     AlperO06 <alperozdemir689@gmail.com>
+CommitDate: Wed Dec 10 16:53:19 2025 +0000
+
+    Refactor CartScreen tests to use ChangeNotifierProvider for cart state management
+
+[33mcommit d7a32bfeed0550066f2193d0847610fd7708d30a[m
+Author:     AlperO06 <alperozdemir689@gmail.com>
+AuthorDate: Wed Dec 10 16:52:19 2025 +0000
+Commit:     AlperO06 <alperozdemir689@gmail.com>
+CommitDate: Wed Dec 10 16:52:19 2025 +0000
+
+    Fixed all const errors
+
+[33mcommit c3690834b7e422a8756176ed83a5153ce4071a28[m
+Author:     AlperO06 <alperozdemir689@gmail.com>
+AuthorDate: Wed Dec 10 16:45:27 2025 +0000
+Commit:     AlperO06 <alperozdemir689@gmail.com>
+CommitDate: Wed Dec 10 16:45:27 2025 +0000
+
+    Add navigation to SettingsScreen from OrderScreen with a styled button
